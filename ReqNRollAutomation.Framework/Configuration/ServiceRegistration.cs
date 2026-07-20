@@ -1,5 +1,8 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using OpenQA.Selenium;
+using ReqNRollAutomation.Framework.Driver;
+using ReqNRollAutomation.Framework.Pages;
 using System;
 using System.Collections.Generic;
 using System.Security.Authentication.ExtendedProtection;
@@ -7,21 +10,29 @@ using System.Text;
 
 namespace ReqNRollAutomation.Framework.Configuration
 {
-    internal static class ServiceRegistration
+    public static class ServiceRegistration
     {
-        public static IServiceProvider RegisterService() 
+        public static IServiceCollection RegisterServices() 
         {
-            IConfiguration _configuration = new ConfigurationBuilder()
-                    .SetBasePath(Directory.GetCurrentDirectory())
-                    .AddJsonFile("appsettingUI.json", optional: false, reloadOnChange: true)
-                    .Build();
+            IConfiguration configuration = new ConfigurationBuilder()
+        .SetBasePath(Directory.GetCurrentDirectory())
+        .AddJsonFile("appsettingUI.json", optional: false)
+        .Build();
 
             var services = new ServiceCollection();
-            services.AddSingleton<IConfiguration>(_configuration);
+
+            services.AddSingleton<IConfiguration>(configuration);
+
             services.AddSingleton<ConfigReader>();
 
+            services.AddScoped<DriverFactory>();
+            services.AddScoped<DriverManager>();
 
-            return services.BuildServiceProvider();
+            services.AddScoped<LoginPage>();
+            // services.AddScoped<HomePage>();
+            // services.AddScoped<DashboardPage>();
+
+            return services;
         }
     }
 }

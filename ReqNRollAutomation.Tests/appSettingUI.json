@@ -8,7 +8,7 @@
     "**/platforms"
   ],
   "BaseUrl": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
-  "Browser": "chrome",
+  "Browser": "Chrome",
   "Headless": false,
   "Username": "Admin",
   "Password": "admin123"
