@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ReqNRollAutomation.Framework/ReqNRollAutomation.Framework.csproj" />
+  <Project Path="ReqNRollAutomation.Tests/ReqNRollAutomation.Tests.csproj" />
+</Solution>

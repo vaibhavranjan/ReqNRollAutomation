@@ -1,0 +1,15 @@
+{
+  "exclude": [
+    "**/bin",
+    "**/bower_components",
+    "**/jspm_packages",
+    "**/node_modules",
+    "**/obj",
+    "**/platforms"
+  ],
+  "BaseUrl": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+  "Browser": "chrome",
+  "Headless": false,
+  "Username": "Admin",
+  "Password": "admin123"
+}
