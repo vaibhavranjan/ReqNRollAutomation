@@ -24,7 +24,7 @@ namespace ReqNRollAutomation.Tests.StepDefinitions
         [Given("User is on login page")]
         public void GivenUserIsOnLoginPage()
         {
-            Assert.AreEqual("Login", loginPage.GetLoginPageTitle());
+            Assert.AreEqual("Connexion", loginPage.GetLoginPageTitle());
         }
 
         [When("User enters username")]
@@ -43,7 +43,7 @@ namespace ReqNRollAutomation.Tests.StepDefinitions
         [When("User clicks on the login button")]
         public void WhenUserClicksOnTheLoginButton()
         {
-            throw new PendingStepException();
+            loginPage.ClickLogin();
         }
 
     }

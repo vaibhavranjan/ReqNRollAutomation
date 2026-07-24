@@ -11,5 +11,8 @@
   "Browser": "Chrome",
   "Headless": false,
   "Username": "Admin",
-  "Password": "admin123"
+  "Password": "admin123",
+  "ExecutionMode": "Local",
+  "GridUrl": "http://localhost:4444/wd/hub",
+  "ImplicitWait": 10
 }

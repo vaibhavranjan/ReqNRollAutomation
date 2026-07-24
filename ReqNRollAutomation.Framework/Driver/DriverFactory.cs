@@ -2,7 +2,10 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.DevTools.V148.Browser;
-using ReqNRollAutomation.Framework.Browser;
+using OpenQA.Selenium.Edge;
+using OpenQA.Selenium.Firefox;
+using OpenQA.Selenium.Remote;
+using ReqNRollAutomation.Framework.Constants;
 using ReqNRollAutomation.Framework.Configuration;
 using System;
 using System.Collections.Generic;
@@ -12,6 +15,7 @@ namespace ReqNRollAutomation.Framework.Driver
 {
     public class DriverFactory
     {
+        private IWebDriver _driver;
         private readonly ConfigReader configReader;
         public DriverFactory(ConfigReader configReader) 
         {
@@ -20,17 +24,81 @@ namespace ReqNRollAutomation.Framework.Driver
 
         public IWebDriver GetDriver()
         {
+            return configReader.ExecutionMode == AutomationEnums.ExecutionMode.Local ? CreateLocalDriver() : CreateRemoteDriver();
+        }
+
+        private IWebDriver CreateLocalDriver()
+        {
+            DriverOptions options = configReader.Browser switch
+            {
+                AutomationEnums.BrowserType.Chrome => new ChromeOptions(),
+
+                AutomationEnums.BrowserType.Firefox => new FirefoxOptions(),
+
+                AutomationEnums.BrowserType.Edge => new EdgeOptions(),
+
+                _ => throw new NotSupportedException(
+                    $"Browser '{configReader.Browser}' is not supported.")
+            };
+
+            
             switch (configReader.Browser)
             {
-                case BrowserType.Chrome:
-                    return new ChromeDriver();
+                case AutomationEnums.BrowserType.Chrome:
+                    ((ChromeOptions)options).AddArgument("--start-maximized");
+                    _driver = new ChromeDriver((ChromeOptions)options);
                     break;
-                case BrowserType.Firefox:
-                    return new ChromeDriver();
+                case AutomationEnums.BrowserType.Firefox:
+                    _driver = new FirefoxDriver((FirefoxOptions)options);
+                    break;
+                 case AutomationEnums.BrowserType.Edge:
+                    ((EdgeOptions)options).AddArgument("--start-maximized");
+                    _driver = new EdgeDriver((EdgeOptions)options);
                     break;
                 default:
                     throw new ArgumentException($"Unsupported browser type: {configReader.Browser}");
             }
+            _driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(configReader.ImplicitWait);
+            return _driver;
+        }
+
+
+        private IWebDriver CreateRemoteDriver()
+        {
+            DriverOptions options = configReader.Browser switch
+            {
+                AutomationEnums.BrowserType.Chrome => new ChromeOptions(),
+
+                AutomationEnums.BrowserType.Firefox => new FirefoxOptions(),
+
+                AutomationEnums.BrowserType.Edge => new EdgeOptions(),
+
+                _ => throw new NotSupportedException(
+                    $"Browser '{configReader.Browser}' is not supported.")
+            };
+
+            switch(configReader.Browser)
+            {
+                case AutomationEnums.BrowserType.Chrome:
+                    ((ChromeOptions)options).AddArgument("--start-maximized");
+                    break;
+                case AutomationEnums.BrowserType.Firefox:
+                    break;
+                case AutomationEnums.BrowserType.Edge:
+                    ((EdgeOptions)options).AddArgument("--start-maximized");
+                    break;
+                default:
+                    throw new ArgumentException($"Unsupported browser type: {configReader.Browser}");
+            }
+            //((ChromeOptions)options).AddArgument("--start-maximized");
+            //_driver = new RemoteWebDriver(
+            //    new Uri(configReader.GridUrl),
+            //    options);           
+
+
+            _driver = new RemoteWebDriver(new Uri(configReader.GridUrl), options);
+            _driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(configReader.ImplicitWait);
+            return _driver;
         }
     }
 }

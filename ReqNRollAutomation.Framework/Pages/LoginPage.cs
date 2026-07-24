@@ -35,7 +35,7 @@ namespace ReqNRollAutomation.Framework.Pages
 
         public void EnterPassword(string userName)
         {
-            EnterText(username, userName);
+            EnterText(password, userName);
         }
 
         public void ClickLogin()
