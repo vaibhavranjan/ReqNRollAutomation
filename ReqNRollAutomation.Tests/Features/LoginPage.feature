@@ -8,3 +8,4 @@ Scenario: Login Test
 	When User enters username
 	And user enters the password
 	And User clicks on the login button
+	Then I verify user is on dashboard page

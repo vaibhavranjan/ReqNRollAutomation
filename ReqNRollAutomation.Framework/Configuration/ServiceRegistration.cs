@@ -28,9 +28,9 @@ namespace ReqNRollAutomation.Framework.Configuration
             services.AddScoped<DriverFactory>();
             services.AddScoped<DriverManager>();
 
-            services.AddScoped<LoginPage>();
+            services.AddTransient<LoginPage>();
             // services.AddScoped<HomePage>();
-            // services.AddScoped<DashboardPage>();
+            services.AddTransient<DashboardPage>();
 
             return services;
         }

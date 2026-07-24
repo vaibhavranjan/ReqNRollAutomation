@@ -155,6 +155,9 @@ this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line 10
  await testRunner.AndAsync("User clicks on the login button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
+#line 11
+ await testRunner.ThenAsync("I verify user is on dashboard page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
             }
             await this.ScenarioCleanupAsync();
         }

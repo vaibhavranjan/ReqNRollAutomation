@@ -11,20 +11,22 @@ namespace ReqNRollAutomation.Tests.StepDefinitions
     public class LoginPageStepDefinition
     {
         private LoginPage loginPage;
+        private DashboardPage dashboardPage;
         private readonly ConfigReader configReader;
 
 
-        public LoginPageStepDefinition(LoginPage loginPage, ConfigReader configReader)
+        public LoginPageStepDefinition(LoginPage loginPage,DashboardPage dashboardPage, ConfigReader configReader)
         {
             this.loginPage = loginPage;
             this.configReader = configReader;
+            this.dashboardPage = dashboardPage;
         }
 
 
         [Given("User is on login page")]
         public void GivenUserIsOnLoginPage()
         {
-            Assert.AreEqual("Connexion", loginPage.GetLoginPageTitle());
+            Assert.AreEqual("Login", loginPage.GetLoginPageTitle());
         }
 
         [When("User enters username")]
@@ -45,6 +47,13 @@ namespace ReqNRollAutomation.Tests.StepDefinitions
         {
             loginPage.ClickLogin();
         }
+
+        [Then("I verify user is on dashboard page")]
+        public void ThenIVerifyUserIsOnDashboardPage()
+        {
+            Assert.AreEqual("Dashboard", dashboardPage.GetDashboardPageTitle());
+        }
+
 
     }
 }
