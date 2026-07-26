@@ -1,17 +1,14 @@
 ﻿using OpenQA.Selenium;
 using ReqNRollAutomation.Framework.Base;
-using ReqNRollAutomation.Framework.Configuration;
 using ReqNRollAutomation.Framework.Driver;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using ReqNRollAutomation.Framework.Utilities;
 
 namespace ReqNRollAutomation.Framework.Pages
 {
     public class LoginPage : BasePage
     {
         
-        public LoginPage(DriverManager driverManager) : base(driverManager)
+        public LoginPage(DriverManager driverManager, WaitHelper waitHelper) : base(driverManager, waitHelper)
         {
         }
 

@@ -1,4 +1,3 @@
-using OpenQA.Selenium;
 using Reqnroll;
 using ReqNRollAutomation.Framework.Configuration;
 using ReqNRollAutomation.Framework.Driver;

@@ -1,5 +1,4 @@
 using Microsoft.Extensions.DependencyInjection;
-using Reqnroll;
 using Reqnroll.Microsoft.Extensions.DependencyInjection;
 using ReqNRollAutomation.Framework.Configuration;
 

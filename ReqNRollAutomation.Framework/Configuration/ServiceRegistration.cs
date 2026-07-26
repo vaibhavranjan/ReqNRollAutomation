@@ -1,13 +1,8 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using OpenQA.Selenium;
 using ReqNRollAutomation.Framework.Driver;
 using ReqNRollAutomation.Framework.Pages;
-using System;
-using System.Collections.Generic;
-using System.Security.Authentication.ExtendedProtection;
-using System.Text;
-
+using ReqNRollAutomation.Framework.Utilities;
 namespace ReqNRollAutomation.Framework.Configuration
 {
     public static class ServiceRegistration
@@ -31,6 +26,8 @@ namespace ReqNRollAutomation.Framework.Configuration
             services.AddTransient<LoginPage>();
             // services.AddScoped<HomePage>();
             services.AddTransient<DashboardPage>();
+
+            services.AddTransient<WaitHelper>();
 
             return services;
         }

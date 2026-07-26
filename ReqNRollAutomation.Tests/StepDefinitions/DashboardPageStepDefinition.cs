@@ -1,9 +1,6 @@
 ﻿using Reqnroll;
 using ReqNRollAutomation.Framework.Configuration;
 using ReqNRollAutomation.Framework.Pages;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ReqNRollAutomation.Tests.StepDefinitions
 {
