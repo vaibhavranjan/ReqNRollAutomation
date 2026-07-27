@@ -7,7 +7,7 @@ namespace ReqNRollAutomation.Framework.Base
 {
     public class BasePage
     {
-        protected IWebDriver driver;
+        protected readonly IWebDriver driver;
         private readonly WaitHelper _waitHelper;
 
         public BasePage(DriverManager driverManager, WaitHelper waitHelper)
@@ -15,6 +15,9 @@ namespace ReqNRollAutomation.Framework.Base
             this.driver = driverManager.Driver;
             this._waitHelper = waitHelper;
         }
+
+        //Exposing the driver
+        public IWebDriver Driver => driver;
 
         #region Element Wrapper
 

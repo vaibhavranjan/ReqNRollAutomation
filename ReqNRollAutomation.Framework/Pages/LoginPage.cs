@@ -34,20 +34,21 @@ namespace ReqNRollAutomation.Framework.Pages
 
         public void EnterPassword(string password)
         {
-            EnterText(Password, password);
+            Textbox(Password).EnterText(password);
         }
 
         public void ClickLogin()
         {
-            ClickElement(LoginButton);
+            Button(LoginButton).Click();
         }
 
         protected void Login(string userName, string passWord)
         {
-            EnterText(UserName, userName);
-            EnterText(Password, passWord);
-            ClickElement(LoginButton);
+            Textbox(UserName).EnterText(userName);
+            Textbox(Password).EnterText(passWord);
+            Button(LoginButton).Click();
         }
+
         #endregion
 
     }
