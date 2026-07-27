@@ -7,11 +7,11 @@ using System.Text;
 
 namespace ReqNRollAutomation.Framework.Elements
 {
-    internal class Button
+    public class Button
     {
         private readonly By _locator;
         private readonly BasePage _page;
-        public Button(By locator, BasePage page)
+        public Button(BasePage page, By locator)
         {
            
             _locator = locator;

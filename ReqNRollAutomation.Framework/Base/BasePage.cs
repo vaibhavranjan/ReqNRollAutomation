@@ -1,5 +1,6 @@
 ﻿using OpenQA.Selenium;
 using ReqNRollAutomation.Framework.Driver;
+using ReqNRollAutomation.Framework.Elements;
 using ReqNRollAutomation.Framework.Utilities;
 
 namespace ReqNRollAutomation.Framework.Base
@@ -14,6 +15,14 @@ namespace ReqNRollAutomation.Framework.Base
             this.driver = driverManager.Driver;
             this._waitHelper = waitHelper;
         }
+
+        #region Element Wrapper
+
+        public Button Button(By locator) => new Button(this, locator);
+        public Textbox Textbox(By locator) => new Textbox(this, locator);
+        public Radiobutton Radiobutton(By locator) => new Radiobutton(this, locator);
+        public Dropdown Dropdown(By locator) => new Dropdown(this, locator);    
+        #endregion
 
         #region common selenium actions
 

@@ -1,6 +1,7 @@
 ﻿using OpenQA.Selenium;
 using ReqNRollAutomation.Framework.Base;
 using ReqNRollAutomation.Framework.Driver;
+using ReqNRollAutomation.Framework.Elements;
 using ReqNRollAutomation.Framework.Utilities;
 
 namespace ReqNRollAutomation.Framework.Pages
@@ -13,38 +14,39 @@ namespace ReqNRollAutomation.Framework.Pages
         }
 
         #region locators
-        private By loginPageTitle => By.XPath("//h5[contains(@class, 'orangehrm-login-title')]");
-        private By username => By.Name("username");
-        private By password => By.Name("password");
-        private By loginButton => By.XPath("//button[@type='submit']");
+        private By LoginPageTitle => By.XPath("//h5[contains(@class, 'orangehrm-login-title')]");
+        private By UserName => By.Name("username");
+        private By Password => By.Name("password");
+        private By LoginButton => By.XPath("//button[@type='submit']");
+            
         #endregion
 
         #region LoginPage Actions
         public string GetLoginPageTitle()
         {
-            return GetElementText(loginPageTitle);
+            return GetElementText(LoginPageTitle);
         }
 
         public void EnterUsername(string userName)
         {
-           EnterText(username, userName);
+            Textbox(UserName).EnterText(userName);
         }
 
-        public void EnterPassword(string userName)
+        public void EnterPassword(string password)
         {
-            EnterText(password, userName);
+            EnterText(Password, password);
         }
 
         public void ClickLogin()
         {
-            ClickElement(loginButton);
+            ClickElement(LoginButton);
         }
 
         protected void Login(string userName, string passWord)
         {
-            EnterText(username, userName);
-            EnterText(password, passWord);
-            ClickElement(loginButton);
+            EnterText(UserName, userName);
+            EnterText(Password, passWord);
+            ClickElement(LoginButton);
         }
         #endregion
 
