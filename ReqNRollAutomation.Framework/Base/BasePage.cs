@@ -1,7 +1,9 @@
 ﻿using OpenQA.Selenium;
+using OpenQA.Selenium.Interactions;
 using ReqNRollAutomation.Framework.Driver;
-using ReqNRollAutomation.Framework.Elements;
+using ReqNRollAutomation.Framework.Controls;
 using ReqNRollAutomation.Framework.Utilities;
+using System.Xml.Linq;
 
 namespace ReqNRollAutomation.Framework.Base
 {
@@ -21,43 +23,64 @@ namespace ReqNRollAutomation.Framework.Base
 
         #region Element Wrapper
 
-        public Button Button(By locator) => new Button(this, locator);
-        public Textbox Textbox(By locator) => new Textbox(this, locator);
-        public Radiobutton Radiobutton(By locator) => new Radiobutton(this, locator);
-        public Dropdown Dropdown(By locator) => new Dropdown(this, locator);    
+        
+        public TextboxActions Textbox(By locator) => new TextboxActions(this, locator);
+        public RadiobuttonActions Radiobutton(By locator) => new RadiobuttonActions(this, locator);
+        public DropdownActions Dropdown(By locator) => new DropdownActions(this, locator);
+        public MouseActions Mouse(By locator) => new MouseActions(this, locator);
         #endregion
 
         #region common selenium actions
 
-        public IWebElement GetElement(By locator)
+        public IWebElement FindElement(By locator)
         {
             _waitHelper.WaitForElementToBeVisible(locator, 30);
             return driver.FindElement(locator);
         }
-        public void ClearTextBox(By locator)
+
+        public bool IsDisplayed(By locator)
         {
-            _waitHelper.WaitForElementToBeVisible(locator, 30);
-            driver.FindElement(locator).Clear();
+            return FindElement(locator).Displayed;
         }
 
-        public void EnterText(By locator, string text)
+        public string GetText(By locator)
+        {
+            return FindElement(locator).Text;
+        }
+        public void Clear(By locator)
         {
             _waitHelper.WaitForElementToBeVisible(locator, 30);
-            driver.FindElement(locator).Clear();
-            driver.FindElement(locator).SendKeys(text);
+            FindElement(locator).Clear();
         }
 
-        public void ClickElement(By locator)
+        public void Type(By locator, string text)
+        {
+            _waitHelper.WaitForElementToBeVisible(locator, 30);
+            FindElement(locator).Clear();
+            FindElement(locator).SendKeys(text);
+        }
+
+        public void Click(By locator)
         {
             _waitHelper.WaitForElementToBeClickable(locator, 30);
-            driver.FindElement(locator).Click();
+            FindElement(locator).Click();
         }
 
-        public string GetElementText(By locator)
+        public void JavaScriptClick(By locator)
         {
             _waitHelper.WaitForElementToBeVisible(locator, 30);
-            return driver.FindElement(locator).Text;
+            IWebElement element = FindElement(locator);
+            IJavaScriptExecutor js = (IJavaScriptExecutor)driver;
+            js.ExecuteScript("arguments[0].click();", element);
         }
+        public void ScrollIntoView(By locator)
+        {
+            _waitHelper.WaitForElementToBeVisible(locator, 30);
+            IWebElement element = FindElement(locator);
+            IJavaScriptExecutor js = (IJavaScriptExecutor)driver;
+            js.ExecuteScript("arguments[0].scrollIntoView();", element);
+        }
+        
 
 
 

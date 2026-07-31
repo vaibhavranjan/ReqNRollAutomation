@@ -1,7 +1,7 @@
 ﻿using OpenQA.Selenium;
 using ReqNRollAutomation.Framework.Base;
 using ReqNRollAutomation.Framework.Driver;
-using ReqNRollAutomation.Framework.Elements;
+using ReqNRollAutomation.Framework.Controls;
 using ReqNRollAutomation.Framework.Utilities;
 
 namespace ReqNRollAutomation.Framework.Pages
@@ -11,6 +11,7 @@ namespace ReqNRollAutomation.Framework.Pages
         
         public LoginPage(DriverManager driverManager, WaitHelper waitHelper) : base(driverManager, waitHelper)
         {
+             
         }
 
         #region locators
@@ -24,29 +25,29 @@ namespace ReqNRollAutomation.Framework.Pages
         #region LoginPage Actions
         public string GetLoginPageTitle()
         {
-            return GetElementText(LoginPageTitle);
+            return GetText(LoginPageTitle);
         }
 
-        public void EnterUsername(string userName)
+        public void EnterUsername(string username)
         {
-            Textbox(UserName).EnterText(userName);
+            Type(UserName, username);
         }
 
         public void EnterPassword(string password)
         {
-            Textbox(Password).EnterText(password);
+            Type(Password, password);
         }
 
         public void ClickLogin()
         {
-            Button(LoginButton).Click();
+            Click(LoginButton);
         }
 
-        protected void Login(string userName, string passWord)
+        protected void Login(string username, string password)
         {
-            Textbox(UserName).EnterText(userName);
-            Textbox(Password).EnterText(passWord);
-            Button(LoginButton).Click();
+            Type(UserName, username);
+            Type(Password, password);
+            Click(LoginButton);
         }
 
         #endregion

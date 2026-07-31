@@ -5,20 +5,20 @@ using System.Collections.Generic;
 using System.Text;
 using System.Xml.Linq;
 
-namespace ReqNRollAutomation.Framework.Elements
+namespace ReqNRollAutomation.Framework.Controls
 {
-    public class Textbox
+    public class TextboxActions
     {
         private By _locator;
         private BasePage _page;
 
-        public Textbox(BasePage page, By locator)
+        public TextboxActions(BasePage page, By locator)
         {
             _page = page;
             _locator = locator;
         }
 
-        private IWebElement Element => _page.GetElement(_locator);
+        private IWebElement Element => _page.FindElement(_locator);
 
         public void EnterText(string text)
         {

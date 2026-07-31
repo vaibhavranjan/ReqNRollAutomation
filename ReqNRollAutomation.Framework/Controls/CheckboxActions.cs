@@ -5,20 +5,20 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ReqNRollAutomation.Framework.Elements
+namespace ReqNRollAutomation.Framework.Controls
 {
-    internal class Checkbox
+    internal class CheckboxActions
     {
         private readonly By _locator;
         private BasePage _page;
 
-        public Checkbox(BasePage page, By locator)
+        public CheckboxActions(BasePage page, By locator)
         {
             _page = page;
             _locator = locator;
         }
 
-        private IWebElement Element => _page.GetElement(_locator);
+        private IWebElement Element => _page.FindElement(_locator);
         //checked ucheck toggle isSelected\
 
         public void Check()

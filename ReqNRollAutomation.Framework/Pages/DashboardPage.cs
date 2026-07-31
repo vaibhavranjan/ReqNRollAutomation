@@ -18,7 +18,7 @@ namespace ReqNRollAutomation.Framework.Pages
         #region LoginPage Actions
         public string GetDashboardPageTitle()
         {
-            return GetElementText(DashboardPageTitle);
+            return GetText(DashboardPageTitle);
         }
         #endregion
 

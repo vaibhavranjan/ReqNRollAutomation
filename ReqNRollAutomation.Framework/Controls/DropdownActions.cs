@@ -7,24 +7,22 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ReqNRollAutomation.Framework.Elements
+namespace ReqNRollAutomation.Framework.Controls
 {
-    public class Dropdown
+    public class DropdownActions
     {
         
         private By _locator;
         private BasePage _page;
-        private Actions actions;
 
-        public Dropdown(BasePage page, By locator)
+        public DropdownActions(BasePage page, By locator)
         {
             _page = page;
             _locator = locator;
-            actions = new Actions(_page.Driver);
         }
 
-
-        public IWebElement Element => _page.GetElement(_locator);
+        
+        public IWebElement Element => _page.FindElement(_locator);
         private SelectElement Select => new SelectElement(Element);
 
         public void SelectByText(string text)

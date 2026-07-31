@@ -4,20 +4,20 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ReqNRollAutomation.Framework.Elements
+namespace ReqNRollAutomation.Framework.Controls
 {
-    public class Radiobutton
+    public class RadiobuttonActions
     {
         private By _locator;
         private BasePage _page;
 
-        public Radiobutton(BasePage page, By locator)
+        public RadiobuttonActions(BasePage page, By locator)
         {
             _page = page;
             _locator = locator;
         }
 
-        private IWebElement Element => _page.GetElement(_locator);
+        private IWebElement Element => _page.FindElement(_locator);
 
         public void Select()
         {
