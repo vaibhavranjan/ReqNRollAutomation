@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using Reqnroll;
 using ReqNRollAutomation.Framework.Configuration;
 using ReqNRollAutomation.Framework.Driver;
@@ -11,13 +12,18 @@ namespace ReqNRollAutomation.Tests.Hooks
         private readonly ScenarioContext _scenarioContext;
         private readonly DriverManager _driverManager;
         private readonly ConfigReader _configReader;
+        private readonly ILogger<Hooks> _logger;
 
-        public Hooks(ScenarioContext scenarioContext, DriverManager driverManager, ConfigReader configReader)
+        public Hooks(ScenarioContext scenarioContext, DriverManager driverManager, ConfigReader configReader, ILogger<Hooks> logger)
         {
             _scenarioContext = scenarioContext;
             _driverManager = driverManager;
             _configReader = configReader;
+            _logger = logger;
         }
+
+        #region HooksExamples not in use, but provided as examples of how to use hooks in Reqnroll
+
 
         [BeforeScenario("@tag1")]
         public void BeforeScenarioWithTag()
@@ -38,14 +44,15 @@ namespace ReqNRollAutomation.Tests.Hooks
             //TODO: implement logic that has to run before executing each scenario
         }
 
+        #endregion
+
+
+        #region HooksExamples in use, these are the hooks that will execute before and after each scenario
         [BeforeScenario]
         public void BeforeScenario()
         {
-            // Example of ordering the execution of hooks
-            // See https://go.reqnroll.net/doc-hooks#hook-execution-order
-
             //TODO: implement logic that has to run before executing each scenario
-
+            _logger.LogInformation("BeforeScenarioWithTag executed.");
             _driverManager.Driver.Navigate().GoToUrl(_configReader.BaseUrl);
         }
 
@@ -53,7 +60,10 @@ namespace ReqNRollAutomation.Tests.Hooks
         public void AfterScenario()
         {
             //TODO: implement logic that has to run after executing each scenario
+            _logger.LogInformation("AfterScenarioWithTag executed.");
             _driverManager.Driver.Quit();
         }
+        #endregion
+
     }
 }

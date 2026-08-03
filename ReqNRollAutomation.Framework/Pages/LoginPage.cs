@@ -3,15 +3,17 @@ using ReqNRollAutomation.Framework.Base;
 using ReqNRollAutomation.Framework.Driver;
 using ReqNRollAutomation.Framework.Controls;
 using ReqNRollAutomation.Framework.Utilities;
+using Microsoft.Extensions.Logging;
+
 
 namespace ReqNRollAutomation.Framework.Pages
 {
     public class LoginPage : BasePage
     {
-        
-        public LoginPage(DriverManager driverManager, WaitHelper waitHelper) : base(driverManager, waitHelper)
+        private readonly ILogger<LoginPage> _logger;
+        public LoginPage(DriverManager driverManager, WaitHelper waitHelper, ILogger<LoginPage> logger) : base(driverManager, waitHelper)
         {
-             
+            _logger = logger;
         }
 
         #region locators
@@ -25,28 +27,35 @@ namespace ReqNRollAutomation.Framework.Pages
         #region LoginPage Actions
         public string GetLoginPageTitle()
         {
+            _logger.LogInformation("Getting login page title.");
             return GetText(LoginPageTitle);
         }
 
         public void EnterUsername(string username)
         {
+            _logger.LogInformation("Entering username: {Username}", username);
             Type(UserName, username);
         }
 
         public void EnterPassword(string password)
         {
+            _logger.LogInformation("Entering password.");
             Type(Password, password);
         }
 
         public void ClickLogin()
         {
+            _logger.LogInformation("Clicking login button.");
             Click(LoginButton);
         }
 
         protected void Login(string username, string password)
         {
+            _logger.LogInformation("Entering username: {Username}", username);
             Type(UserName, username);
+            _logger.LogInformation("Entering password.");
             Type(Password, password);
+            _logger.LogInformation("Clicking login button.");
             Click(LoginButton);
         }
 
