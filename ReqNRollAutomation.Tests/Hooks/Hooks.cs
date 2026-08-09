@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using Reqnroll;
 using ReqNRollAutomation.Framework.Configuration;
 using ReqNRollAutomation.Framework.Driver;
+using ReqNRollAutomation.Framework.Utilities;
 
 namespace ReqNRollAutomation.Tests.Hooks
 {
@@ -59,8 +60,14 @@ namespace ReqNRollAutomation.Tests.Hooks
         [AfterScenario]
         public void AfterScenario()
         {
+            if (_scenarioContext.TestError != null)
+            {
+                _logger.LogError("Scenario failed.");
+                ScreenshotHelper.CaptureScreenshot(_driverManager.Driver, _scenarioContext.ScenarioInfo.Title);
+            }
             //TODO: implement logic that has to run after executing each scenario
             _logger.LogInformation("AfterScenarioWithTag executed.");
+            _logger.LogError("Logging Error Test");
             _driverManager.Driver.Quit();
         }
         #endregion

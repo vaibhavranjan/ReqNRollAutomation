@@ -39,7 +39,7 @@ namespace ReqNRollAutomation.Framework.Pages
 
         public void EnterPassword(string password)
         {
-            _logger.LogInformation("Entering password.");
+            _logger.LogInformation("Entering password: {Password}", password);
             Type(Password, password);
         }
 
@@ -52,11 +52,11 @@ namespace ReqNRollAutomation.Framework.Pages
         protected void Login(string username, string password)
         {
             _logger.LogInformation("Entering username: {Username}", username);
-            Type(UserName, username);
-            _logger.LogInformation("Entering password.");
-            Type(Password, password);
+            EnterUsername(username);
+            _logger.LogInformation("Entering password: {Password}", password);
+            EnterPassword(password);
             _logger.LogInformation("Clicking login button.");
-            Click(LoginButton);
+            ClickLogin();
         }
 
         #endregion

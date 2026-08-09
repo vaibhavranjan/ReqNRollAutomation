@@ -41,6 +41,16 @@ namespace ReqNRollAutomation.Framework.Driver
             {
                 case AutomationEnums.BrowserType.Chrome:
                     ((ChromeOptions)options).AddArgument("--start-maximized");
+                    ((ChromeOptions)options).AddUserProfilePreference("credentials_enable_service", false);
+                    ((ChromeOptions)options).AddUserProfilePreference("profile.password_manager_enabled", false);
+                    ((ChromeOptions)options).AddUserProfilePreference("profile.password_manager_leak_detection", false);
+
+                    // Disable notification popups
+                    ((ChromeOptions)options).AddUserProfilePreference("profile.default_content_setting_values.notifications", 2);
+
+                    // Optional Chrome flags
+                    ((ChromeOptions)options).AddArgument("--disable-save-password-bubble");
+                    ((ChromeOptions)options).AddArgument("--disable-features=PasswordCheck");
                     _driver = new ChromeDriver((ChromeOptions)options);
                     break;
                 case AutomationEnums.BrowserType.Firefox:

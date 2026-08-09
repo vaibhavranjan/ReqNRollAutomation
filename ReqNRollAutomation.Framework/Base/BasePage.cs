@@ -34,7 +34,7 @@ namespace ReqNRollAutomation.Framework.Base
 
         public IWebElement FindElement(By locator)
         {
-            _waitHelper.WaitForElementToBeVisible(locator, 30);
+            _waitHelper.WaitForElementToBeVisible(locator, 10);
             return driver.FindElement(locator);
         }
 
@@ -49,33 +49,33 @@ namespace ReqNRollAutomation.Framework.Base
         }
         public void Clear(By locator)
         {
-            _waitHelper.WaitForElementToBeVisible(locator, 30);
+            _waitHelper.WaitForElementToBeVisible(locator, 10);
             FindElement(locator).Clear();
         }
 
         public void Type(By locator, string text)
         {
-            _waitHelper.WaitForElementToBeVisible(locator, 30);
+            _waitHelper.WaitForElementToBeVisible(locator, 10);
             FindElement(locator).Clear();
             FindElement(locator).SendKeys(text);
         }
 
         public void Click(By locator)
         {
-            _waitHelper.WaitForElementToBeClickable(locator, 30);
+            _waitHelper.WaitForElementToBeClickable(locator, 10);
             FindElement(locator).Click();
         }
 
         public void JavaScriptClick(By locator)
         {
-            _waitHelper.WaitForElementToBeVisible(locator, 30);
+            _waitHelper.WaitForElementToBeVisible(locator, 10);
             IWebElement element = FindElement(locator);
             IJavaScriptExecutor js = (IJavaScriptExecutor)driver;
             js.ExecuteScript("arguments[0].click();", element);
         }
         public void ScrollIntoView(By locator)
         {
-            _waitHelper.WaitForElementToBeVisible(locator, 30);
+            _waitHelper.WaitForElementToBeVisible(locator, 10);
             IWebElement element = FindElement(locator);
             IJavaScriptExecutor js = (IJavaScriptExecutor)driver;
             js.ExecuteScript("arguments[0].scrollIntoView();", element);
