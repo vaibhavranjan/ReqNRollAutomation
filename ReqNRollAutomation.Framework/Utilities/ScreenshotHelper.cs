@@ -9,7 +9,7 @@ namespace ReqNRollAutomation.Framework.Utilities
     {
         public static string CaptureScreenshot(IWebDriver driver, string screenshotName)
         {
-            if (driver is not ITakesScreenshot takesScreenshot)
+            if (driver is not ITakesScreenshot takeScreenshot)
             {
                 throw new InvalidOperationException("Driver does not support screenshots.");
             }
@@ -28,7 +28,7 @@ namespace ReqNRollAutomation.Framework.Utilities
 
             string filePath = Path.Combine(screenshotsFolder, fileName);
 
-            Screenshot screenshot = takesScreenshot.GetScreenshot();
+            Screenshot screenshot = takeScreenshot.GetScreenshot();
 
             screenshot.SaveAsFile(filePath);
 
