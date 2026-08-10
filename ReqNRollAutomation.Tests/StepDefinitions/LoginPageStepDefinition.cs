@@ -48,7 +48,7 @@ namespace ReqNRollAutomation.Tests.StepDefinitions
         [Then("I verify user is on dashboard page")]
         public void ThenIVerifyUserIsOnDashboardPage()
         {
-            Assert.AreEqual("Dashboard", dashboardPage.GetDashboardPageTitle());
+            Assert.AreEqual("Dashboardddd", dashboardPage.GetDashboardPageTitle());
         }
 
 

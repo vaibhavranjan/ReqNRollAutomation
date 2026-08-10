@@ -3,6 +3,7 @@ using Reqnroll;
 using ReqNRollAutomation.Framework.Configuration;
 using ReqNRollAutomation.Framework.Driver;
 using ReqNRollAutomation.Framework.Utilities;
+using Allure.Net.Commons;
 
 namespace ReqNRollAutomation.Tests.Hooks
 {
@@ -33,7 +34,7 @@ namespace ReqNRollAutomation.Tests.Hooks
             // See https://go.reqnroll.net/doc-hooks#tag-scoping
 
             //TODO: implement logic that has to run before executing each scenario
-            
+
         }
 
         [BeforeScenario(Order = 1)]
@@ -69,9 +70,8 @@ namespace ReqNRollAutomation.Tests.Hooks
                         "Scenario failed: {ScenarioName}",
                         _scenarioContext.ScenarioInfo.Title);
 
-                    ScreenshotHelper.CaptureScreenshot(
-                        _driverManager.Driver,
-                        _scenarioContext.ScenarioInfo.Title);
+                    string screenshotPath = ScreenshotHelper.CaptureScreenshot(_driverManager.Driver,_scenarioContext.ScenarioInfo.Title);
+                    AllureApi.AddAttachment("Failure Screenshot", "image/png", screenshotPath);
                 }
             }
             finally
