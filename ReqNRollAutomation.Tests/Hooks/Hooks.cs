@@ -60,15 +60,28 @@ namespace ReqNRollAutomation.Tests.Hooks
         [AfterScenario]
         public void AfterScenario()
         {
-            if (_scenarioContext.TestError != null)
+            try
             {
-                _logger.LogError("Scenario failed.");
-                ScreenshotHelper.CaptureScreenshot(_driverManager.Driver, _scenarioContext.ScenarioInfo.Title);
+                if (_scenarioContext.TestError != null)
+                {
+                    _logger.LogError(
+                        _scenarioContext.TestError,
+                        "Scenario failed: {ScenarioName}",
+                        _scenarioContext.ScenarioInfo.Title);
+
+                    ScreenshotHelper.CaptureScreenshot(
+                        _driverManager.Driver,
+                        _scenarioContext.ScenarioInfo.Title);
+                }
             }
-            //TODO: implement logic that has to run after executing each scenario
-            _logger.LogInformation("AfterScenarioWithTag executed.");
-            _logger.LogError("Logging Error Test");
-            _driverManager.Driver.Quit();
+            finally
+            {
+                _logger.LogInformation(
+                    "AfterScenario executed for: {ScenarioName}",
+                    _scenarioContext.ScenarioInfo.Title);
+
+                _driverManager.Driver.Quit();
+            }
         }
         #endregion
 
