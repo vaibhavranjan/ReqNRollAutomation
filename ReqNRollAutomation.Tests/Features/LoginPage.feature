@@ -1,4 +1,6 @@
-﻿Feature: LoginPage
+﻿@Smoke
+@Regression
+Feature: LoginPage
 
 A short summary of the feature
 
