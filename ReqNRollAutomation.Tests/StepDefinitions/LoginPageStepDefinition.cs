@@ -1,6 +1,7 @@
 ﻿using Reqnroll;
 using ReqNRollAutomation.Framework.Configuration;
 using ReqNRollAutomation.Framework.Pages;
+using ReqNRollAutomation.Framework.Reader.Excel;
 
 namespace ReqNRollAutomation.Tests.StepDefinitions
 {
@@ -10,13 +11,15 @@ namespace ReqNRollAutomation.Tests.StepDefinitions
         private LoginPage loginPage;
         private DashboardPage dashboardPage;
         private readonly ConfigReader configReader;
+        private readonly IExcelReader excelReader;
 
 
-        public LoginPageStepDefinition(LoginPage loginPage,DashboardPage dashboardPage, ConfigReader configReader)
+        public LoginPageStepDefinition(LoginPage loginPage,DashboardPage dashboardPage, ConfigReader configReader, IExcelReader excelReader)
         {
             this.loginPage = loginPage;
             this.configReader = configReader;
             this.dashboardPage = dashboardPage;
+            this.excelReader = excelReader;
         }
 
 
@@ -29,7 +32,8 @@ namespace ReqNRollAutomation.Tests.StepDefinitions
         [When("User enters username")]
         public void WhenUserEntersUsername()
         {
-            loginPage.EnterUsername(configReader.Username);
+            string abc = excelReader.GetCellValue(@"C:\Vaibhav_Work\ReqNRollAutomation\ReqNRollAutomation.Tests\Data\Excel\ExcelData.xlsx", "Login", "A2");
+            loginPage.EnterUsername(excelReader.GetCellValue(@"C:\Vaibhav_Work\ReqNRollAutomation\ReqNRollAutomation.Tests\Data\Excel\ExcelData.xlsx", "Login","A2"));
         }
 
         [When("user enters the password")]

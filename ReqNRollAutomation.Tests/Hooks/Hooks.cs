@@ -37,7 +37,7 @@ namespace ReqNRollAutomation.Tests.Hooks
         {
             string stepText = _scenarioContext.StepContext.StepInfo.Text;
 
-            _currentStep = _extentTest!.CreateNode(stepText);
+            _currentStep = _extentTest!.CreateNode(_scenarioContext.StepContext.StepInfo.Text);
         }
 
         [BeforeTestRun]
