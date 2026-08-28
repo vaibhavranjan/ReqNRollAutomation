@@ -1,5 +1,7 @@
 ﻿using ClosedXML.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
+using DocumentFormat.OpenXml.Wordprocessing;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using ReqNRollAutomation.Framework.Reader.Excel;
 using System;
 using System.Buffers;
@@ -97,6 +99,47 @@ namespace ReqNRollAutomation.Framework.Reader.Excel
             }
 
             return -1;
+        }
+
+        public Dictionary<string, int> GetRowAndColumn(string filePath, string sheetName, string value)
+        {
+            Dictionary<string, int> data = new Dictionary<string, int>();
+            var wb = new XLWorkbook(filePath);
+            var ws = wb.Worksheet(sheetName);
+
+            foreach(var column in ws.Columns())
+            {
+                foreach(var row in ws.Rows())
+                {
+                    if (row.Cell(column.ColumnNumber()).GetString().Equals(value, StringComparison.OrdinalIgnoreCase))
+                    {
+                        data.Add("RowNumber", row.RowNumber());
+                        data.Add("ColumnNumber", column.ColumnNumber());
+                        return data;
+                    }
+                }
+            }
+
+            return data;
+        }
+
+        public Dictionary<string, int> GetTheRowAndColumnNumber(string filePath, string sheetName, string value)
+        {
+            Dictionary<string, int> data = new Dictionary<string, int>();
+            var wb = new XLWorkbook(filePath);
+            var ws = wb.Worksheet(sheetName);
+
+            foreach (var cell in ws.CellsUsed())
+            {
+                if (cell.GetString().Equals(value, StringComparison.OrdinalIgnoreCase))
+                {
+                    data.Add("RowNumber", cell.Address.RowNumber);
+                    data.Add("ColumnNumber", cell.Address.ColumnNumber);
+                    return data;
+                }
+            }
+
+            throw new InvalidOperationException("Value not found.");
         }
     }
 }
